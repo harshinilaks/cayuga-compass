@@ -10,7 +10,6 @@ export default function MethodologyPage() {
             <Link href="/" className="text-2xl font-bold text-green-800 tracking-tight">Cayuga Compass</Link>
             <div className="flex space-x-8 text-sm font-medium">
               <Link href="/plan" className="text-gray-600 hover:text-green-700 transition-colors">Plan Your Trip</Link>
-              <Link href="/agent" className="text-gray-600 hover:text-green-700 transition-colors">Plan with AI</Link>
               <Link href="/methodology" className="text-green-700">Methodology</Link>
             </div>
           </div>

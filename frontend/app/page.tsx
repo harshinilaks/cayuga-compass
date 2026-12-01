@@ -10,7 +10,6 @@ export default function Home() {
             <Link href="/" className="text-2xl font-bold text-green-800 tracking-tight">Cayuga Compass</Link>
             <div className="flex space-x-8 text-sm font-medium">
               <Link href="/plan" className="text-gray-600 hover:text-green-700 transition-colors">Plan Your Trip</Link>
-              <Link href="/agent" className="text-gray-600 hover:text-green-700 transition-colors">Plan with AI</Link>
               <Link href="/methodology" className="text-gray-600 hover:text-green-700 transition-colors">Methodology</Link>
             </div>
           </div>
@@ -71,10 +70,10 @@ export default function Home() {
           </div>
 
           <div className="bg-white p-8 rounded-2xl shadow-sm border border-green-100 hover:shadow-md transition-shadow">
-            <div className="text-3xl mb-4">🤖</div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Plan with AI</h3>
+            <div className="text-3xl mb-4">📋</div>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">Personalized Itineraries</h3>
             <p className="text-gray-600 leading-relaxed">
-              Plan conversationally with the AI assistant or the step-by-step planner — itineraries built from researched Tompkins County attractions, transportation, and accommodations.
+              Get season-aware, lodging-aware itinerary recommendations built from researched Tompkins County attractions, transportation, and accommodations.
             </p>
           </div>
         </div>
