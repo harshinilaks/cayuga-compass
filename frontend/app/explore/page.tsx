@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { API_BASE } from '../../lib/api';
 
-const API = 'http://localhost:8000/api';
+const API = `${API_BASE}/api`;
 
 type Tab = 'attractions' | 'lodging' | 'transportation';
 

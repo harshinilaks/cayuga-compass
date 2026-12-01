@@ -85,6 +85,28 @@ npm run dev
 
 Visit http://localhost:3000
 
+## Deployment
+
+The app deploys in two parts:
+
+**Frontend — GitHub Pages.** The workflow in `.github/workflows/deploy-pages.yml`
+builds the Next.js static export on every push to `main` that touches
+`frontend/`. Enable it once: repo Settings → Pages → Source → "GitHub Actions".
+The site publishes to `https://harshinilaks.github.io/cayuga-compass/`.
+
+**Backend — Render.** `render.yaml` at the repo root is a blueprint for the
+FastAPI service. On render.com: New → Blueprint → select this repo → Apply.
+This provisions `cayuga-compass-api` at
+`https://cayuga-compass-api.onrender.com` (free tier sleeps when idle, so the
+first request after a break takes ~30s). If Render assigns a different service
+name, set the repo variable `NEXT_PUBLIC_API_URL` (Settings → Secrets and
+variables → Actions → Variables) to the deployed URL and re-run the Pages
+workflow. To enable the LLM agent, add `OPENAI_API_KEY` in the Render
+dashboard — without it the agent uses its deterministic fallback.
+
+CORS is configured via the `ALLOWED_ORIGINS` env var on the backend
+(defaults include `localhost:3000` and the Pages origin).
+
 ## API Endpoints
 
 - `GET /api/health` - Health check

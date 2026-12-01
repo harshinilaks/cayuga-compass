@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { API_BASE } from '../../lib/api';
 
 export default function AlternativesPage() {
   const [alternatives, setAlternatives] = useState<any[]>([]);
@@ -10,7 +11,7 @@ export default function AlternativesPage() {
   const categories = ['all', 'getting_here', 'lodging', 'getting_around', 'activities'];
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/alternatives/')
+    fetch(`${API_BASE}/api/alternatives/`)
       .then(res => res.json())
       .then(data => setAlternatives(data.alternatives || []))
       .catch(() => {});

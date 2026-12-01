@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { API_BASE } from '../../lib/api';
 
 type TripData = {
   travelMode: string;
@@ -79,15 +80,15 @@ export default function PlanPage() {
   const [selectedLodging, setSelectedLodging] = useState<string>('');
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/personas/')
+    fetch(`${API_BASE}/api/personas/`)
       .then(res => res.json())
       .then(data => setPersonas(data.personas || []))
       .catch(() => {});
-    fetch('http://localhost:8000/api/attractions/')
+    fetch(`${API_BASE}/api/attractions/`)
       .then(res => res.json())
       .then(data => setAttractions(data.attractions || []))
       .catch(() => {});
-    fetch('http://localhost:8000/api/lodging/')
+    fetch(`${API_BASE}/api/lodging/`)
       .then(res => res.json())
       .then(data => setLodgingProperties(data.properties || []))
       .catch(() => {});
@@ -239,7 +240,7 @@ export default function PlanPage() {
 
   const calculatePartial = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/emissions/calculate', {
+      const response = await fetch(`${API_BASE}/api/emissions/calculate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(buildInputs()),
@@ -260,7 +261,7 @@ export default function PlanPage() {
   const calculateFootprint = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/emissions/calculate', {
+      const response = await fetch(`${API_BASE}/api/emissions/calculate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(buildInputs()),
@@ -279,14 +280,14 @@ export default function PlanPage() {
 
   const generateAlternative = async (baseline: any) => {
     try {
-      const response = await fetch('http://localhost:8000/api/alternatives/generate', {
+      const response = await fetch(`${API_BASE}/api/alternatives/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ baseline: buildInputs() }),
       });
       const data = await response.json();
 
-      const itineraryRes = await fetch('http://localhost:8000/api/itineraries/generate', {
+      const itineraryRes = await fetch(`${API_BASE}/api/itineraries/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -316,7 +317,7 @@ export default function PlanPage() {
       const isFlight = travelMode === 'air';
       const mode = isFlight ? 'flying' : 'driving';
       const response = await fetch(
-        `http://localhost:8000/api/distance/?origin=${encodeURIComponent(origin)}&mode=${mode}`
+        `${API_BASE}/api/distance/?origin=${encodeURIComponent(origin)}&mode=${mode}`
       );
       const data = await response.json();
       if (response.ok) {
@@ -403,7 +404,7 @@ export default function PlanPage() {
       case 1: return 'Tell us about your main mode of travel to the destination.';
       case 2: return 'Tell us about your accommodation in Ithaca.';
       case 3: return 'How will you get around, eat, and spend time in Tompkins County?';
-      case 4: return 'Here&apos;s the estimated impact of your trip to Ithaca.';
+      case 4: return "Here's the estimated impact of your trip to Ithaca.";
       default: return '';
     }
   };

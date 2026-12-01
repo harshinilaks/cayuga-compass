@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { API_BASE } from '../../lib/api';
 
 export default function AgentPage() {
   const [messages, setMessages] = useState<{ role: string; content: string; mode?: string }[]>([]);
@@ -15,7 +16,7 @@ export default function AgentPage() {
     setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/agent/chat', {
+      const res = await fetch(`${API_BASE}/api/agent/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMsg, conversation_history: [], trip_data: {} })
