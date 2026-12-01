@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import List, Dict
 from app.services.agent.agent import CayugaCompassAgent
+import json
 import os
 
 router = APIRouter()
@@ -114,54 +115,47 @@ async def _llm_chat(message: str, history: List[ChatMessage], trip_data: Dict) -
     if trip_data:
         messages[-1]["content"] += f"\n\nCurrent trip data: {json.dumps(trip_data)}"
 
-    async with httpx.AsyncClient() as client:
-        response = await client.post(
-            f"{os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')}/chat/completions",
-            headers={"Authorization": f"Bearer {os.environ.get('OPENAI_API_KEY')}"},
-            json={
-                "model": "gpt-4o-mini",
-                "messages": messages,
-                "tools": tools,
-                "tool_choice": "auto",
-            }
-        )
-        result = response.json()
-        choice = result["choices"][0]["message"]
+    api_url = f"{os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')}/chat/completions"
+    headers = {"Authorization": f"Bearer {os.environ.get('OPENAI_API_KEY')}"}
+    tools_used = []
 
-        # Handle tool calls
-        if choice.get("tool_calls"):
-            tool_results = []
+    async with httpx.AsyncClient(timeout=60) as client:
+        for _round in range(5):
+            response = await client.post(
+                api_url,
+                headers=headers,
+                json={
+                    "model": "gpt-4o-mini",
+                    "messages": messages,
+                    "tools": tools,
+                    "tool_choice": "auto",
+                }
+            )
+            choice = response.json()["choices"][0]["message"]
+
+            # No more tool calls -> final answer
+            if not choice.get("tool_calls"):
+                return {
+                    "response": choice["content"],
+                    "mode": "llm",
+                    "tools_used": tools_used
+                }
+
+            messages.append({"role": "assistant", "tool_calls": choice["tool_calls"]})
             for tc in choice["tool_calls"]:
                 tool_name = tc["function"]["name"]
                 tool_args = json.loads(tc["function"]["arguments"])
                 tool_result = await agent.execute_tool(tool_name, tool_args)
-                tool_results.append({
+                tools_used.append(tool_name)
+                messages.append({
                     "role": "tool",
                     "tool_call_id": tc["id"],
                     "name": tool_name,
                     "content": json.dumps(tool_result)
                 })
 
-            # Get final response with tool results
-            messages.append({"role": "assistant", "tool_calls": choice["tool_calls"]})
-            messages.extend(tool_results)
-
-            response2 = await client.post(
-                f"{os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')}/chat/completions",
-                headers={"Authorization": f"Bearer {os.environ.get('OPENAI_API_KEY')}"},
-                json={
-                    "model": "gpt-4o-mini",
-                    "messages": messages,
-                }
-            )
-            result2 = response2.json()
-            return {
-                "response": result2["choices"][0]["message"]["content"],
-                "mode": "llm",
-                "tools_used": [tc["function"]["name"] for tc in choice["tool_calls"]]
-            }
-
         return {
-            "response": choice["content"],
-            "mode": "llm"
+            "response": choice.get("content") or "I ran into a planning limit - could you narrow down what you'd like to do?",
+            "mode": "llm",
+            "tools_used": tools_used
         }

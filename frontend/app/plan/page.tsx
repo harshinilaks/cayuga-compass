@@ -436,9 +436,9 @@ export default function PlanPage() {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-8 text-sm">
-              <Link href="/explore" className="text-gray-600 hover:text-gray-900">Explore</Link>
               <Link href="/plan" className="text-gray-900 font-medium">Plan your trip</Link>
-              <Link href="/methodology" className="text-gray-600 hover:text-gray-900">Sustainability</Link>
+              <Link href="/agent" className="text-gray-600 hover:text-gray-900">Plan with AI</Link>
+              <Link href="/methodology" className="text-gray-600 hover:text-gray-900">Methodology</Link>
             </div>
             <Link href="/plan" className="bg-green-700 text-white px-4 py-2 rounded text-sm font-medium">
               Plan a visit →

@@ -9,10 +9,8 @@ export default function Home() {
           <div className="flex justify-between h-16 items-center">
             <Link href="/" className="text-2xl font-bold text-green-800 tracking-tight">Cayuga Compass</Link>
             <div className="flex space-x-8 text-sm font-medium">
-              <Link href="/explore" className="text-green-700">Explore</Link>
               <Link href="/plan" className="text-gray-600 hover:text-green-700 transition-colors">Plan Your Trip</Link>
-              <Link href="/itineraries" className="text-gray-600 hover:text-green-700 transition-colors">Itineraries</Link>
-              <Link href="/alternatives" className="text-gray-600 hover:text-green-700 transition-colors">Alternatives</Link>
+              <Link href="/agent" className="text-gray-600 hover:text-green-700 transition-colors">Plan with AI</Link>
               <Link href="/methodology" className="text-gray-600 hover:text-green-700 transition-colors">Methodology</Link>
             </div>
           </div>
@@ -39,7 +37,7 @@ export default function Home() {
               href="/methodology"
               className="px-8 py-4 bg-white text-green-700 border-2 border-green-700 rounded-xl font-semibold hover:bg-green-50 transition-all text-lg"
             >
-              Explore Sustainable Travel
+              Our Methodology
             </Link>
           </div>
         </div>
@@ -74,9 +72,9 @@ export default function Home() {
 
           <div className="bg-white p-8 rounded-2xl shadow-sm border border-green-100 hover:shadow-md transition-shadow">
             <div className="text-3xl mb-4">🤖</div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Personalized AI Trip Planning</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">Plan with AI</h3>
             <p className="text-gray-600 leading-relaxed">
-              Get AI-powered recommendations for sustainable itineraries, transportation options, and local attractions tailored to your interests.
+              Plan conversationally with the AI assistant or the step-by-step planner — itineraries built from researched Tompkins County attractions, transportation, and accommodations.
             </p>
           </div>
         </div>

@@ -61,6 +61,14 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install fastapi uvicorn pydantic pytest httpx
 ```
 
+The AI assistant (`/api/agent/chat`, "Plan with AI" page) uses an LLM when a
+key is present and falls back to a deterministic assistant otherwise:
+
+```bash
+export OPENAI_API_KEY=sk-...           # enables the LLM tool-calling agent
+export OPENAI_BASE_URL=https://...     # optional: any OpenAI-compatible endpoint
+```
+
 ### Frontend Setup
 
 ```bash
